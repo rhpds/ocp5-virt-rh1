@@ -12,3 +12,4 @@ asciidoc:
     ssh_user: 'lab-user'
     ssh_password: 'openshift'
     openshift_console_url: 'https://console-openshift-console.%DOMAIN%'
+    openshift_api_url: 'https://api.%DOMAIN%:6443'

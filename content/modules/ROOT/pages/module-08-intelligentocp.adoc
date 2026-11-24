@@ -2,7 +2,7 @@
 
 == Introduction
 
-With the introduction of OpenShift 5, there are a number of new agentic AI enhanced features that make our ability to work with virtual machines much easier. Many end users have often been in the same virtualization ecosystem for more than a decade, and are having to learn whole new functionality when they adopt OpenShift Virtualization. While this lab is intended to demonstrate how many of the same feature expectations that they are comfortable with in their existing environments are still available to them in OpenShift Virtualization in very similar workflows, many will still have questions. The new agentic AI features available in OpenShift 5 can be used to ease some of the burden of adopting an entirely new platform, from deployments to troubleshooting virtual machines and applications.
+With the introduction of OpenShift 5, there are a number of new agentic AI enhanced features that make our ability to work with virtual machines much easier. Many end users have often been in the same virtualization ecosystem for more than a decade, and are having to learn whole new functionality when their organization adopts OpenShift Virtualization. While this lab is intended to demonstrate how many of the same feature expectations that they are comfortable with in their existing environments are still available to them in OpenShift Virtualization in very similar workflows, many will still have questions. The new agentic AI features available in OpenShift 5 can be used to ease some of the burden of adopting an entirely new platform, whether they make use of them to assist with deployments or perhaps troubleshooting their virtual machines and applications.
 
 
 == Objectives
@@ -65,7 +65,7 @@ Click the `Erase and start new chat` button to be ready to move along to the nex
 image::ocp5/module-08-intelligentocp/25-erase-and-start-new-chat.png["Confirmation dialog with Erase and start new chat button", link=self,window=blank,width=100%]
 
 [[create-vm-lightspeed]]
-== Create a VM from an OpenShift Lightspeed prompt
+== Using OpenShift Lightspeed to Create VMs
 
 Quick creating a VM as we did earlier in this module is one thing; it shows customers that OpenShift Virtualization essentially "works", and it demonstrates that we can answer their most basic questions often concerning ease of use, or how the user experience differs from what they are used to from their current hypervisor.
 
@@ -222,7 +222,30 @@ image::ocp5/module-08-intelligentocp/42-broken-lightspeed-answer.png["Lightspeed
 
 NOTE: Due to the nature of generative AI, there is a chance that your response does not look exactly like that provided in the screenshot above.
 
-IMPORTANT: Prior to moving on to the next section, to conserve resources and ensure a smooth lab experience, make sure that any of the VMs created in the *vmexamples-{user}* project as a part of this module are shut down, and deleted. We will not be making use of them again.
+[[Create VM with OpenShift MCP Server]]
+
+== Create a VM with the OpenShift MCP Server
+
+=== Initial Setup
+
+As we mentioned during the introduction of this module, OpenShift 5 comes with a MCP server that can be configured to perform actions in the cluster itself when engaged by an outside AI agent of your choice. In this lab environment we have configured the MCP server with a working model, and have it set to allow you to login, and run limited commands against the cluster itself in the projects you own.
+
+. Click on the tab that takes you to the terminal in the Showroom.
+
+. Once the terminal is available, you need to authenticate to your cluster, you can do so with the following command:
++
+[source,shell,subs=attributes,role=execute]
+----
+oc login -u {user} -p {password} {openshift_api_url}
+----
+
+. Once you are authenticated, you can launch *Opencode* to begin interacting with the MCP server with the following command:
++
+[source,shell,subs=attributes,role=execute]
+----
+oc exec -it -n mcp-cli-$(oc whoami) deploy/mcp-cli -- env OPENSHIFT_MCP_TOKEN=$(oc whoami -t) opencode
+----
+
 
 
 == Conclusion
