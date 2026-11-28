@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Red Hat Display, Red Hat Text, Overpass, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arrow-return" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8b8d8f"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="116%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="520" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">OpenShift MCP Server Architecture</text>
+  <text x="550" y="58" text-anchor="middle" font-size="12" fill="#6a6a6a">How natural language requests become cluster operations</text>
+
+  <!-- ==================== ROW 1: Main flow boxes ==================== -->
+
+  <!-- Box 1: User -->
+  <rect x="30" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#393f44" stroke-width="2" filter="url(#shadow)"/>
+  <text x="100" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">User</text>
+  <text x="100" y="156" text-anchor="middle" font-size="10" fill="#6a6a6a">Natural language</text>
+  <text x="100" y="169" text-anchor="middle" font-size="10" fill="#6a6a6a">request</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="170" y1="140" x2="218" y2="140" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="194" y="132" text-anchor="middle" font-size="9" fill="#6a6a6a">prompt</text>
+
+  <!-- Box 2: AI Agent -->
+  <rect x="220" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#0066cc" stroke-width="2" filter="url(#shadow)"/>
+  <text x="290" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#0066cc">AI Agent</text>
+  <text x="290" y="148" text-anchor="middle" font-size="10" fill="#6a6a6a">OpenCode, Claude,</text>
+  <text x="290" y="161" text-anchor="middle" font-size="10" fill="#6a6a6a">VS Code, or any</text>
+  <text x="290" y="174" text-anchor="middle" font-size="10" fill="#6a6a6a">MCP client</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="360" y1="140" x2="408" y2="140" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="384" y="132" text-anchor="middle" font-size="9" fill="#6a6a6a">context</text>
+
+  <!-- Box 3: LLM -->
+  <rect x="410" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#7d00b5" stroke-width="2" filter="url(#shadow)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#7d00b5">LLM</text>
+  <text x="480" y="148" text-anchor="middle" font-size="10" fill="#6a6a6a">User's model of</text>
+  <text x="480" y="161" text-anchor="middle" font-size="10" fill="#6a6a6a">choice interprets</text>
+  <text x="480" y="174" text-anchor="middle" font-size="10" fill="#6a6a6a">intent → tool calls</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="550" y1="140" x2="598" y2="140" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="574" y="132" text-anchor="middle" font-size="9" fill="#6a6a6a">tool calls</text>
+
+  <!-- Box 4: MCP Gateway -->
+  <rect x="600" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#f0ab00" stroke-width="2" filter="url(#shadow)"/>
+  <text x="670" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#b58200">MCP Gateway</text>
+  <text x="670" y="148" text-anchor="middle" font-size="10" fill="#6a6a6a">Authenticates &amp;</text>
+  <text x="670" y="161" text-anchor="middle" font-size="10" fill="#6a6a6a">routes requests</text>
+  <text x="670" y="174" text-anchor="middle" font-size="10" fill="#6a6a6a">via MCP protocol</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="740" y1="140" x2="788" y2="140" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="764" y="132" text-anchor="middle" font-size="9" fill="#6a6a6a">MCP</text>
+
+  <!-- Box 5: OpenShift MCP Server -->
+  <rect x="790" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#ee0000" stroke-width="2" filter="url(#shadow)"/>
+  <text x="860" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#cc0000">OpenShift</text>
+  <text x="860" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="#cc0000">MCP Server</text>
+  <text x="860" y="160" text-anchor="middle" font-size="10" fill="#6a6a6a">Translates to</text>
+  <text x="860" y="173" text-anchor="middle" font-size="10" fill="#6a6a6a">OpenShift API calls</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="930" y1="140" x2="978" y2="140" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="954" y="132" text-anchor="middle" font-size="9" fill="#6a6a6a">API</text>
+
+  <!-- Box 6: OpenShift Cluster -->
+  <rect x="980" y="90" width="100" height="100" rx="8" fill="#ee0000" stroke="#cc0000" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1030" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">OpenShift</text>
+  <text x="1030" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Cluster</text>
+
+  <!-- ==================== Return flow (dashed, below) ==================== -->
+  <path d="M 980,190 L 980,210 L 100,210 L 100,180" fill="none" stroke="#8b8d8f" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-return)"/>
+  <text x="540" y="226" text-anchor="middle" font-size="10" fill="#8b8d8f">results returned through the chain → LLM summarizes → user sees natural language response</text>
+
+  <!-- ==================== ROW 2: Detail annotations ==================== -->
+
+  <!-- Step 1 annotation -->
+  <rect x="30" y="270" width="160" height="90" rx="6" fill="#f0f0f0" stroke="#d0d0d0" stroke-width="1"/>
+  <circle cx="48" cy="288" r="11" fill="#393f44"/>
+  <text x="48" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="64" y="292" font-size="11" font-weight="600" fill="#1a1a1a">Request</text>
+  <text x="38" y="312" font-size="10" fill="#4a4a4a">"Create me a VM</text>
+  <text x="38" y="325" font-size="10" fill="#4a4a4a">to use as a</text>
+  <text x="38" y="338" font-size="10" fill="#4a4a4a">webserver..."</text>
+
+  <!-- Step 2 annotation -->
+  <rect x="220" y="270" width="160" height="90" rx="6" fill="#e8f1fb" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="238" cy="288" r="11" fill="#0066cc"/>
+  <text x="238" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="254" y="292" font-size="11" font-weight="600" fill="#0066cc">Interpret</text>
+  <text x="228" y="312" font-size="10" fill="#4a4a4a">Agent sends prompt</text>
+  <text x="228" y="325" font-size="10" fill="#4a4a4a">+ available MCP tools</text>
+  <text x="228" y="338" font-size="10" fill="#4a4a4a">to the LLM</text>
+
+  <!-- Step 3 annotation -->
+  <rect x="410" y="270" width="160" height="90" rx="6" fill="#f3e8fb" stroke="#7d00b5" stroke-width="1"/>
+  <circle cx="428" cy="288" r="11" fill="#7d00b5"/>
+  <text x="428" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="444" y="292" font-size="11" font-weight="600" fill="#7d00b5">Plan</text>
+  <text x="418" y="312" font-size="10" fill="#4a4a4a">LLM selects the right</text>
+  <text x="418" y="325" font-size="10" fill="#4a4a4a">MCP tools and builds</text>
+  <text x="418" y="338" font-size="10" fill="#4a4a4a">structured tool calls</text>
+
+  <!-- Step 4 annotation -->
+  <rect x="600" y="270" width="160" height="90" rx="6" fill="#fdf4e0" stroke="#f0ab00" stroke-width="1"/>
+  <circle cx="618" cy="288" r="11" fill="#f0ab00"/>
+  <text x="618" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="634" y="292" font-size="11" font-weight="600" fill="#b58200">Route</text>
+  <text x="608" y="312" font-size="10" fill="#4a4a4a">Gateway validates</text>
+  <text x="608" y="325" font-size="10" fill="#4a4a4a">auth token and routes</text>
+  <text x="608" y="338" font-size="10" fill="#4a4a4a">to MCP server</text>
+
+  <!-- Step 5 annotation -->
+  <rect x="810" y="270" width="160" height="90" rx="6" fill="#fce8e8" stroke="#ee0000" stroke-width="1"/>
+  <circle cx="828" cy="288" r="11" fill="#ee0000"/>
+  <text x="828" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="844" y="292" font-size="11" font-weight="600" fill="#cc0000">Execute</text>
+  <text x="818" y="312" font-size="10" fill="#4a4a4a">MCP server creates</text>
+  <text x="818" y="325" font-size="10" fill="#4a4a4a">VMs, services, and</text>
+  <text x="818" y="338" font-size="10" fill="#4a4a4a">resources via API</text>
+
+  <!-- ==================== Connecting lines: row 1 to row 2 ==================== -->
+  <line x1="100" y1="180" x2="100" y2="270" stroke="#d0d0d0" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="290" y1="180" x2="290" y2="270" stroke="#0066cc" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="480" y1="180" x2="480" y2="270" stroke="#7d00b5" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="670" y1="180" x2="670" y2="270" stroke="#f0ab00" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="860" y1="180" x2="880" y2="270" stroke="#ee0000" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+
+  <!-- ==================== Key insight callout ==================== -->
+  <rect x="30" y="400" width="1040" height="90" rx="8" fill="#e8f1fb" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="550" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#0066cc">Key Insight</text>
+  <text x="550" y="450" text-anchor="middle" font-size="12" fill="#1a1a1a">The MCP server is model-agnostic — it works with any LLM the user's AI agent is configured to use.</text>
+  <text x="550" y="470" text-anchor="middle" font-size="12" fill="#1a1a1a">The user never writes YAML or CLI commands. The LLM interprets their intent and the MCP server handles execution.</text>
+
+</svg>

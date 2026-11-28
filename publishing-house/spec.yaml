@@ -56,7 +56,7 @@ spec:
     - id: module-06
       title: "Templates and InstanceType Management"
       duration_min: 20
-      status: in_progress
+      status: complete
     - id: module-07
       title: "VM Networking"
       duration_min: 25
