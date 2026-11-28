@@ -2,74 +2,73 @@
 
 == Introduction
 
-With the introduction of OpenShift 5, there are a number of new agentic AI enhanced features that make our ability to work with virtual machines much easier. Many end users have often been in the same virtualization ecosystem for more than a decade, and are having to learn whole new functionality when their organization adopts OpenShift Virtualization. While this lab is intended to demonstrate how many of the same feature expectations that they are comfortable with in their existing environments are still available to them in OpenShift Virtualization in very similar workflows, many will still have questions. The new agentic AI features available in OpenShift 5 can be used to ease some of the burden of adopting an entirely new platform, whether they make use of them to assist with deployments or perhaps troubleshooting their virtual machines and applications.
+With the introduction of OpenShift 5, there are a number of new agentic AI-enhanced features that make our ability to work with virtual machines much easier. Many end users have often been in the same virtualization ecosystem for more than a decade, and are having to learn whole new functionality when their organization adopts OpenShift Virtualization. While this lab is intended to demonstrate how many of the same feature expectations that they are comfortable with in their existing environments are still available to them in OpenShift Virtualization in very similar workflows, many will still have questions. The new agentic AI features available in OpenShift 5 can be used to ease some of the burden of adopting an entirely new platform, whether they make use of them to assist with deployments or perhaps troubleshooting their virtual machines and applications.
 
 
 == Objectives
 
 * The attendee will use OpenShift Lightspeed to deploy a VM and install an application automatically.
-* The attendee will use OpenShift Lightspeed to troubleshoot a broken VM.
-* The attendee will use an AI agent (OpenCode) to connect to the OpenShift MCP server, and deploy a VM.
+* The attendee will use an AI agent (OpenCode) to connect to the OpenShift MCP server, and deploy a custom VM.
 
 [[getting-started-lightspeed]]
 == Getting started with OpenShift Lightspeed
 
-You may recall that in the very first module of this lab we minimized the OpenShift Lightspeed menu when we got started. You can re-open its console by clicking on the icon in the bottom right corner of the screen.
-
+. You may recall that in the very first module of this lab we minimized the OpenShift Lightspeed menu when we got started. You can re-open its console by clicking on the icon in the bottom right corner of the screen.
++
 image::ocp5/module-08-intelligentocp/01-lightspeed-icon.png["OpenShift Lightspeed icon in the bottom right corner of the console", link=self,window=blank,width=100%]
 
-The lightspeed window will re-appear. And you can start by asking it basic informative questions about your cluster and the workloads running in it.
+. The OpenShift Lightspeed window will re-appear. And you can start by asking it basic informative questions about your cluster and the workloads running in it.
 
-Start by performing a copy/paste action on the following question, and click the `Send` button when ready.
-
+. Start by performing a copy/paste action on the following question, and click the `Send` button when ready.
++
 [source,shell,subs=attributes,role=execute]
 ----
-How many virtual machines are running in the vmexamples-{user} project?
+How many virtual machines are there in the vmexamples-{user} project?
 ----
-
++
 image::ocp5/module-08-intelligentocp/02-lightspeed-question-one.png["Lightspeed chat window with the question about running VMs pasted in", link=self,window=blank,width=100%]
 
-After a few moments, OpenShift Lightspeed should report that there is `1` VM running in that project, which is the one we quick created a moment ago.
+. After a few moments, OpenShift Lightspeed should report that there are a number of VMs available in that project, and perhaps it will report a status, whether they are running or not. The answer will depend on whether you have completed all of the previous modules, or if you have shut down any VMs after completing tasks.
 
-It can also tell you where it got this information from, and gives you the opportunity to rate its reply.
-
+. It can also tell you where it got this information from, and gives you the opportunity to rate its reply.
++
 image::ocp5/module-08-intelligentocp/03-lightspeed-answer-one.png["Lightspeed response confirming one VM is running in the project", link=self,window=blank,width=100%]
 
-Go ahead and give it a `thumbs up` if you are happy with the response, it will also give you the opportunity to provide additional feedback. Click the `Submit` button. This feedback can be used to help train the model for its responses in the future.
-
+. Go ahead and give it a `thumbs up` if you are happy with the response, it will also give you the opportunity to provide additional feedback. Click the `Submit` button. This feedback can be used to help train the model for its responses in the future.
++
 image::ocp5/module-08-intelligentocp/04-lightspeed-thumbs-up.png["Lightspeed feedback dialog with thumbs up selected and Submit button", link=self,window=blank,width=100%]
 
-Now let us ask it a follow-up question, copy/paste the following question, and click the `Send` button when ready.
-
+. Now let us ask it a follow-up question, copy/paste the following question, and click the `Send` button when ready.
++
 [source,shell,subs=attributes,role=execute]
 ----
-What operating system is that VM running?
+What operating system is the fedora01 VM running?
 ----
-
++
 image::ocp5/module-08-intelligentocp/05-lightspeed-question-two.png["Lightspeed chat with follow-up question about the VM operating system", link=self,window=blank,width=100%]
 
-After a few moments, OpenShift Lightspeed will correctly answer that the VM in question is a `RHEL9` VM.
-
+. After a few moments, OpenShift Lightspeed will correctly identify the operating system of the VM in question.
++
 image::ocp5/module-08-intelligentocp/06-lightspeed-answer-two.png["Lightspeed response identifying the VM as running RHEL9", link=self,window=blank,width=100%]
++
+NOTE: Feel free to play with OpenShift Lightspeed at your leisure, by asking it other questions. Please note that some information about the overall cluster may not be available to your {user} account and the permissions granted to it.
 
-NOTE: Notice that OpenShift Lightspeed can continue a series of questions by inferring information from those previously asked. In this example, we did not have to restate the project, or tell it specifically which VM we were referring to in the second prompt.
-
-Feel free to play with OpenShift Lightspeed at your leisure, by asking it other questions. Note that some information about the overall cluster may not be available to your {user} account and the permissions granted to it.
-
-When you are finished, click the `trash-bin` icon in the top right corner to clear the OpenShift Lightspeed prompt history.
-
+. When you are finished, click the `trash-bin` icon in the top right corner to clear the OpenShift Lightspeed prompt history.
++
 image::ocp5/module-08-intelligentocp/07-clear-lightspeed-history.png["Lightspeed window with the X icon to clear chat history highlighted", link=self,window=blank,width=100%]
 
-Click the `Erase and start new chat` button to be ready to move along to the next task in this module with a fresh conversation.
-
+. Click the `Erase and start new chat` button to be ready to move along to the next task in this module with a fresh conversation.
++
 image::ocp5/module-08-intelligentocp/08-erase-and-start-new-chat.png["Confirmation dialog with Erase and start new chat button", link=self,window=blank,width=100%]
 
 [[create-vm-lightspeed]]
 == Using OpenShift Lightspeed to Create VMs
 
-Quick creating a VM as we did earlier in this module is one thing; it shows customers that OpenShift Virtualization essentially "works", and it demonstrates that we can answer their most basic questions often concerning ease of use, or how the user experience differs from what they are used to from their current hypervisor.
+Quick creating a VM as we've done throughout this lab is one thing; it shows customers that OpenShift Virtualization essentially "works", and it demonstrates that we can answer their most basic questions often concerning ease of use, or how the user experience differs from what they are used to from their current hypervisor.
 
-A real use case for a VM often involves customization and configuration of not just the virtual machine itself but of the workloads that it hosts, or essentially the purpose of the VM. This is where a tool like OpenShift Lightspeed can assist by enabling those unfamiliar with the platform to perform actions in an accelerated fashion.
+A real use case for a VM often involves customization and configuration of not just the virtual machine itself but of the workloads that it hosts, or essentially the purpose of the VM. We showed this in an earlier module where we developed a custom template and used cloud-init to install a database server for us.
+
+However, what if a user is completely new to OpenShift Virtualization? What if editing YAML is something that they have no experience with and are struggling to learn? This is where a tool like OpenShift Lightspeed can assist by enabling those unfamiliar with the platform to perform actions in an accelerated fashion.
 
 In addition to answering questions about your OpenShift cluster and the workloads running there, OpenShift Lightspeed can also create resources directly in the cluster on your behalf. When you ask it to perform an action, it will present a plan for your approval before executing it — keeping you in control while removing the need to write YAML or navigate through menus.
 
@@ -77,102 +76,47 @@ In this task we will provide a prompt to OpenShift Lightspeed to ask it to creat
 
 === Create a prompt for the VM
 
-Our task is to create a virtual machine that serves as a database server by default without additional configuration by the end user.
+Our task is to create a virtual machine that serves as a database server by default without additional configuration by the end user, similar to what we did in the earlier template module.
 
-Copy and paste the following prompt into OpenShift Lightspeed and click the `Send` button when you are ready.
-
+. Copy and paste the following prompt into OpenShift Lightspeed and click the `Send` button when you are ready.
++
 [source,shell,subs=attributes,role=execute]
 ----
 Create a VM in the vmexamples-{user} project that has CentOS Stream 9 as its operating system, to be used as a database-server. Configure it with a username and password through cloudinit, and automatically install mariadb and configure it to run on startup.
 ----
-
++
 image::ocp5/module-08-intelligentocp/09-create-vm-prompt.png["Lightspeed chat with the database server VM creation prompt pasted in", link=self,window=blank,width=100%]
 
-OpenShift Lightspeed will present a plan describing the resources it intends to create, including the VM configuration and the cloud-init settings for installing MariaDB.
-
+. OpenShift Lightspeed will present a plan describing the resources it intends to create, including the VM configuration and the cloud-init settings for installing MariaDB. It will then present the plan for your approval. You can use the dropdown arrow for *View action details* to see the YAML file it intends to execute before you approve the action.
++
 image::ocp5/module-08-intelligentocp/10-create-vm-plan.png["Lightspeed response showing a proposed plan for creating the database server VM", link=self,window=blank,width=100%]
++
+NOTE: Due to the nature of generative AI, and the different agents or models utilized, there is a chance that your response does not look exactly like that provided in the screenshot above, but you should see something similar.
 
-NOTE: Due to the nature of generative AI, there is a chance that your response does not look exactly like that provided in the screenshot above.
-
-Review the plan and click the `Approve` button to allow OpenShift Lightspeed to execute it.
-
+. Review the plan, and when you are ready, click the `Approve` button to allow OpenShift Lightspeed to execute it.
++
 image::ocp5/module-08-intelligentocp/11-approve-plan.png["Lightspeed plan with the Approve button highlighted", link=self,window=blank,width=100%]
 
-OpenShift Lightspeed will execute the plan and create the VM directly in the cluster. After a few moments it will confirm that the resources have been created successfully.
-
+. OpenShift Lightspeed will execute the plan and create the VM directly in the cluster, providing details of the configurations it intends to execute. After a few moments it will confirm that the resources have been created successfully.
++
 image::ocp5/module-08-intelligentocp/12-create-vm-success.png["Lightspeed confirmation that the database server VM was created successfully", link=self,window=blank,width=100%]
 
-Navigate to *Virtualization* -> *VirtualMachines* and ensure you are in the `vmexamples-{user}` project. The VM should be provisioning or already in the `Running` state. You can see that it was placed in the vmexamples-{user} namespace as directed, and is called database-server, and is running the CentOS Stream 9 operating system.
-
+. Navigate to *VirtualMachines* in the left side menu if necessary, and ensure you are in the `vmexamples-{user}` project. The VM should be provisioning or already in the `Running` state. You can see that it was placed in the vmexamples-{user} namespace as directed, and is called database-server, and is running the CentOS Stream 9 operating system.
++
 image::ocp5/module-08-intelligentocp/13-lightspeed-vm-running.png["database-server VM in Running state showing CentOS Stream 9 operating system", link=self,window=blank,width=100%]
 
-Click on the `Console` tab, and use the credentials to login, and verify that mariadb is installed, and running by using the following command:
-
+. Click on the `Console` tab, and use the credentials to log in, and verify that mariadb is installed, and running by using the following command:
++
 [source,shell,subs=attributes,role=execute]
 ----
 sudo mysql -u root
 ----
-
++
 image::ocp5/module-08-intelligentocp/14-lightspeed-vm-console.png["VM console showing successful MariaDB login via sudo mysql -u root", link=self,window=blank,width=100%]
 
+This shows us how easy it was to use OpenShift Lightspeed to create a customized virtual machine if we are new to the platform, and helps to demonstrate the value of including agentic AI functionality into our everyday workflows.
 
-[[troubleshoot-vm-lightspeed]]
-== Troubleshoot a VM with OpenShift Lightspeed
-
-In addition to answering basic questions about the platform, and generating configurations that can be used to deploy VMs or create other resources, OpenShift Lightspeed can also be used to troubleshoot issues with the platform and applications.
-
-In this task we will configure a VM to fail on purpose, and then ask OpenShift Lightspeed if it can diagnose our issue to see what it says.
-
-Ensure that you are in your `vmexamples-{user}` project and click the `Create` button in the upper right corner and select the `From template` option from the dropdown menu.
-
-image::ocp5/module-08-intelligentocp/15-create-vm-from-template.png["Create button with From template option in the dropdown menu", link=self,window=blank,width=100%]
-
-On the `Create new VirtualMachine` page select the tile for the Fedora VM.
-
-image::ocp5/module-08-intelligentocp/16-fedora-tile.png["VM template catalog with the Fedora VM tile highlighted", link=self,window=blank,width=100%]
-
-When the Fedora VM dialog appears, name your virtual machine `fedora-broken` and click the button to `Customize VirtualMachine`.
-
-image::ocp5/module-08-intelligentocp/17-customize-vm.png["Fedora VM dialog with name set to fedora-broken and Customize VirtualMachine button", link=self,window=blank,width=100%]
-
-On the `Customize and create VirtualMachine` page, click on the tab for `Disks` and next to the default rootdisk click on the `three-dot` menu and select the `Edit` option.
-
-image::ocp5/module-08-intelligentocp/18-edit-disk.png["Disks tab with three-dot menu open and Edit option for the rootdisk", link=self,window=blank,width=100%]
-
-When the `Edit disk` dialog appears, change the disk size to *10GB*, which is too small to provision the VM correctly. 
-
-Click the `Save` button on the dialog, and when returned to the main screen, click the `Create VirtualMachine` button.
-
-image::ocp5/module-08-intelligentocp/19-edit-disk-small.png["Edit disk dialog with size changed to 10GB and Save button", link=self,window=blank,width=100%]
-
-NOTE: At this point it's likely to assume that a person unfamiliar with how boot images work in OpenShift Virtualization thinks that they have created a VM with a small hard disk to conserve storage space. They may be confused as to why the VM won't successfully boot.
-
-What happens in this scenario is that the VM will stay in the `Provisioning` state and will fail to progress to the `Starting` or `Running` states that we have seen in the past.
-
-image::ocp5/module-08-intelligentocp/20-vm-provisioning.png["fedora-broken VM stuck in Provisioning state", link=self,window=blank,width=100%]
-
-Clicking on the `Events` tab shows us that the DataVolume was created, and no additional information.
-
-image::ocp5/module-08-intelligentocp/21-vm-events.png["Events tab showing DataVolume created event with no additional information", link=self,window=blank,width=100%]
-
-Putting ourselves in the shoes of our unfamiliar virtualization admin, this is where we ask OpenShift Lightspeed for help.
-
-Click on the OpenShift Lightspeed icon in the bottom right corner, and ask it why the VM is unable to boot, and click the `Send` button.
-
-[source,shell,subs=attributes,role=execute]
-----
-Why is the VM fedora-broken in the vmexamples-{user} project failing to boot?
-----
-
-image::ocp5/module-08-intelligentocp/22-broken-lightspeed-prompt.png["Lightspeed chat with the question about why fedora-broken VM is failing to boot", link=self,window=blank,width=100%]
-
-OpenShift Lightspeed is able to diagnose the issue as storage-related, providing an error message about the DataVolume being smaller than necessary, and providing a potential resolution.
-
-image::ocp5/module-08-intelligentocp/23-broken-lightspeed-answer.png["Lightspeed response diagnosing the storage issue and suggesting a resolution", link=self,window=blank,width=100%]
-
-NOTE: Due to the nature of generative AI, there is a chance that your response does not look exactly like that provided in the screenshot above.
-
-
+NOTE: With this section of the module over, it's ok to power off the newly created `database-server` VM to conserve resources in the shared lab environment, as we won't be using it again.
 
 == Create a VM with the OpenShift MCP Server
 
@@ -182,9 +126,11 @@ image::ocp5/module-08-intelligentocp/00-mcp-architecture.svg["Architecture diagr
 
 === Initial Setup
 
-In this lab environment we have configured the MCP server with a working model, and have it set to allow you to login, and run limited commands against the cluster itself in the projects you own.
+In this lab environment we have configured the MCP server with a working model, and have it set to allow you to log in and run limited commands against the cluster itself in the projects you own.
 
 . Click on the tab that takes you to the terminal in the Showroom.
++
+image::ocp5/module-08-intelligentocp/15-console-tab.png["OpenCode TUI launched in the Showroom terminal", link=self,window=blank,width=100%]
 
 . Once the terminal is available, you need to authenticate to your cluster, you can do so with the following command:
 +
@@ -202,7 +148,7 @@ oc exec -it -n mcp-cli-$(oc whoami) deploy/mcp-cli -- env OPENSHIFT_MCP_TOKEN=$(
 
 . After a few moments, the OpenCode TUI will appear in your terminal. This is an AI-powered coding assistant that has been pre-configured to communicate with the OpenShift MCP server running on your cluster.
 +
-image::ocp5/module-08-intelligentocp/24-opencode-tui.png["OpenCode TUI launched in the Showroom terminal", link=self,window=blank,width=100%]
+image::ocp5/module-08-intelligentocp/16-opencode-tui.png["OpenCode TUI launched in the Showroom terminal", link=self,window=blank,width=100%]
 
 === Create a VM with a Natural Language Prompt
 
@@ -214,32 +160,50 @@ Copy and paste the following prompt into OpenCode and press `Enter`:
 ----
 Create me a VM to use as a webserver, place it in the vmexamples-{user} namespace and give it 1 cpu and 4GB of ram. Ensure that I can login to the VM as well.
 ----
++
+image::ocp5/module-08-intelligentocp/17-opencode-prompt.png["OpenCode TUI with the VM creation prompt entered", link=self,window=blank,width=100%]
++
+NOTE: If you copy and paste manually you will see a status like that in the screenshot, if you click the button in the lab guide that runs the syntax directly you will see OpenCode begin the next step of processing automatically.
 
-image::ocp5/module-08-intelligentocp/25-opencode-prompt.png["OpenCode TUI with the VM creation prompt entered", link=self,window=blank,width=100%]
+. OpenCode will begin processing the request. You will see it make a series of tool calls to the OpenShift MCP server as it determines what resources to create and how to configure them. This may take a minute or two to complete.
++
+image::ocp5/module-08-intelligentocp/18-opencode-processing.png["OpenCode showing MCP server tool calls as it processes the VM creation request", link=self,window=blank,width=100%]
 
-OpenCode will begin processing the request. You will see it make a series of tool calls to the OpenShift MCP server as it determines what resources to create and how to configure them. This may take a minute or two to complete.
+. Once the provisioning process is complete, OpenCode will present you with a summary of results for what it created.
++
+image::ocp5/module-08-intelligentocp/19-opencode-result.png["OpenCode summary showing the VM was successfully created with login credentials", link=self,window=blank,width=100%]
 
-image::ocp5/module-08-intelligentocp/26-opencode-processing.png["OpenCode showing MCP server tool calls as it processes the VM creation request", link=self,window=blank,width=100%]
-
-Once finished, OpenCode will provide a summary of what it created, including the VM name, its configuration, and the credentials you can use to log in.
-
-image::ocp5/module-08-intelligentocp/27-opencode-result.png["OpenCode summary showing the VM was successfully created with login credentials", link=self,window=blank,width=100%]
-
-NOTE: Both OpenShift Lightspeed and the MCP server integration can create resources directly in the cluster. The key difference is where the interaction happens — Lightspeed is built into the OpenShift console for browser-based workflows, while the MCP server allows any external AI agent or development tool to manage cluster resources programmatically.
 
 === Verify the VM in the Console
 
-Switch back to the OpenShift console tab in your browser and navigate to *Virtualization* -> *VirtualMachines*. Ensure you are in the `vmexamples-{user}` project.
+. Switch back to the OpenShift console tab in your browser and navigate to *VirtualMachines*. Ensure you are in the `vmexamples-{user}` project.
 
-You should see the new VM that OpenCode created on your behalf. After a few moments it will enter the `Running` state.
+. You should see the new VM that OpenCode created on your behalf. After a few moments it will enter the `Running` state.
++
+image::ocp5/module-08-intelligentocp/20-mcp-vm-running.png["OpenShift console showing the MCP-created VM in Running state", link=self,window=blank,width=100%]
 
-image::ocp5/module-08-intelligentocp/28-mcp-vm-running.png["OpenShift console showing the MCP-created VM in Running state", link=self,window=blank,width=100%]
+. With our VM running, let's now ask OpenCode to perform some other configuration tasks in the cluster to make it accessible and verify that the webserver is running.
++
+Copy and paste the following prompt into OpenCode and press `Enter`:
 
-Click on the VM and navigate to the `Console` tab. Use the credentials provided by OpenCode to log in and verify that the VM is accessible.
+[source,shell,subs=attributes,role=execute]
+----
+Can you please create a service and route for my new webserver so that I can test that the webserver is running?
+----
++
+image::ocp5/module-08-intelligentocp/21-service-route-prompt.png["VM console showing successful login to the MCP-created VM", link=self,window=blank,width=100%]
 
-image::ocp5/module-08-intelligentocp/29-mcp-vm-console.png["VM console showing successful login to the MCP-created VM", link=self,window=blank,width=100%]
+. OpenCode will explore the environment and begin processing the request. You will see it make a series of tool calls to the OpenShift MCP server as it determines what resources to create and how to configure them. When it is complete, it will present you with a summary of the actions it has executed.
++
+image::ocp5/module-08-intelligentocp/22-service-route-summary.png["VM console showing successful login to the MCP-created VM", link=self,window=blank,width=100%]
 
-This demonstrates the power of having an AI agent with direct access to your cluster — a natural language request was translated into a fully provisioned, running virtual machine without writing any YAML or navigating through the console UI.
+. You'll notice that the summary also includes the URL that your webserver should be available at. Click to open the URL, and you should see your working Fedora testpage from the webserver.
++
+image::ocp5/module-08-intelligentocp/23-webserver-success.png["VM console showing successful login to the MCP-created VM", link=self,window=blank,width=100%]
+
+While this was a simple demonstration of the OpenShift MCP server, it shows the power of having an AI agent with direct access to your cluster — a natural language request was translated into a fully provisioned, running virtual machine without writing any YAML or navigating through the console UI, which is likely something very valuable to someone new to the platform.
+
+NOTE: If you have time at the end of this module, you are invited to engage further with OpenShift Lightspeed and the OpenShift MCP server with OpenCode. Your permissions may limit you in this shared lab environment, but you are invited to explore at your own leisure.
 
 == Conclusion
-In this module we introduced how native AI capabilities in Red Hat OpenShift 5 can ease the day to day management and troubleshooting of virtual machine workloads, and how having such tools at your disposal may help customers that are used to other hypervisor environments adapt more easily to OpenShift Virtualization.
+In this module we introduced how native AI capabilities in Red Hat OpenShift 5 can ease the day-to-day management and troubleshooting of virtual machine workloads, and how having such tools at your disposal may help customers that are used to other hypervisor environments adapt more easily to OpenShift Virtualization.

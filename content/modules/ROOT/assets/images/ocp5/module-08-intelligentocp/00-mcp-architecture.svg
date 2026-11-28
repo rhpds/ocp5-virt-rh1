@@ -79,9 +79,9 @@
   <text x="1030" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">OpenShift</text>
   <text x="1030" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Cluster</text>
 
-  <!-- ==================== Return flow (dashed, below) ==================== -->
-  <path d="M 980,190 L 980,210 L 100,210 L 100,180" fill="none" stroke="#8b8d8f" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-return)"/>
-  <text x="540" y="226" text-anchor="middle" font-size="10" fill="#8b8d8f">results returned through the chain → LLM summarizes → user sees natural language response</text>
+  <!-- ==================== Return flow (dashed, over the top) ==================== -->
+  <path d="M 1030,90 L 1030,74 L 100,74 L 100,100" fill="none" stroke="#8b8d8f" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-return)"/>
+  <text x="550" y="86" text-anchor="middle" font-size="10" fill="#8b8d8f">results returned through the chain → LLM summarizes → user sees natural language response</text>
 
   <!-- ==================== ROW 2: Detail annotations ==================== -->
 
@@ -122,20 +122,20 @@
   <text x="608" y="338" font-size="10" fill="#4a4a4a">to MCP server</text>
 
   <!-- Step 5 annotation -->
-  <rect x="810" y="270" width="160" height="90" rx="6" fill="#fce8e8" stroke="#ee0000" stroke-width="1"/>
-  <circle cx="828" cy="288" r="11" fill="#ee0000"/>
-  <text x="828" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
-  <text x="844" y="292" font-size="11" font-weight="600" fill="#cc0000">Execute</text>
-  <text x="818" y="312" font-size="10" fill="#4a4a4a">MCP server creates</text>
-  <text x="818" y="325" font-size="10" fill="#4a4a4a">VMs, services, and</text>
-  <text x="818" y="338" font-size="10" fill="#4a4a4a">resources via API</text>
+  <rect x="780" y="270" width="160" height="90" rx="6" fill="#fce8e8" stroke="#ee0000" stroke-width="1"/>
+  <circle cx="798" cy="288" r="11" fill="#ee0000"/>
+  <text x="798" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="814" y="292" font-size="11" font-weight="600" fill="#cc0000">Execute</text>
+  <text x="788" y="312" font-size="10" fill="#4a4a4a">MCP server creates</text>
+  <text x="788" y="325" font-size="10" fill="#4a4a4a">VMs, services, and</text>
+  <text x="788" y="338" font-size="10" fill="#4a4a4a">resources via API</text>
 
   <!-- ==================== Connecting lines: row 1 to row 2 ==================== -->
   <line x1="100" y1="180" x2="100" y2="270" stroke="#d0d0d0" stroke-width="1" stroke-dasharray="4,3"/>
   <line x1="290" y1="180" x2="290" y2="270" stroke="#0066cc" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
   <line x1="480" y1="180" x2="480" y2="270" stroke="#7d00b5" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
   <line x1="670" y1="180" x2="670" y2="270" stroke="#f0ab00" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
-  <line x1="860" y1="180" x2="880" y2="270" stroke="#ee0000" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="860" y1="180" x2="860" y2="270" stroke="#ee0000" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
 
   <!-- ==================== Key insight callout ==================== -->
   <rect x="30" y="400" width="1040" height="90" rx="8" fill="#e8f1fb" stroke="#0066cc" stroke-width="1.5"/>

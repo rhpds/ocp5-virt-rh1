@@ -32,7 +32,7 @@ These are the *eight* main sections that will be covered:
 
 * _Working with Virtual Machines and Applications_: In this section we will perform some day-2 activities with our imported virtual machines, by exposing our VM-hosted applications through services and routes in OpenShift.
 
-* _Intelligent OpenShift and Virtualization_: In this section we will explore the agentic AI capabilities available in OpenShift 5, using OpenShift Lightspeed to deploy and troubleshoot virtual machines, and connecting to the OpenShift MCP server with an AI agent to manage cluster resources.
+* _Intelligent OpenShift and Virtualization_: In this section we will explore the agentic AI capabilities available in OpenShift 5, using OpenShift Lightspeed and the OpenShift MCP server available in OpenShift 5 with a configured AI agent to deploy customized VMs and manage cluster resources.
 
 
 == What is OpenShift Virtualization?
@@ -114,11 +114,11 @@ Your login is available with:
 
 This edition of the OpenShift Virtualization Roadshow has been developed using the following software versions:
 
-* Red Hat OpenShift 5.0.1
+* Red Hat OpenShift 5.0.2
 * Red Hat OpenShift Virtualization 5.0.0
-* Red Hat OpenShift Data Foundation 4.22.7
+* Red Hat OpenShift Data Foundation 4.22.9
 * Red Hat OpenShift API for Data Protection (OADP) 1.6.2
-* Red Hat OpenShift Lightspeed 2.0
-* Red Hat Migration Toolkit for Virtual Machines 5.0
+* Red Hat OpenShift Lightspeed 2.0.1
+* Red Hat Migration Toolkit for Virtualization 5.0.0
 
-(Accurate as of November 20, 2026)
+(Accurate as of November 28, 2026)
